@@ -1,1 +1,1 @@
-{"cleanUrls":true}
+{"cleanUrls":true,"redirects":[{"source":"/option-4-clean","destination":"/option-3"},{"source":"/option-6-minimal","destination":"/option-5"}]}
