@@ -2,16 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bakkasoft — Homepage options</title>
 <style>
-body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f6f3;color:#242424}
-main{max-width:720px;margin:0 auto;padding:64px 20px}
-h1{font-size:32px;line-height:1.1;margin:0 0 8px}p{color:#6b6b6b;margin:0 0 32px}
-a{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;margin-bottom:12px;background:#fff;border:1px solid #e6e4df;border-radius:16px;color:inherit;text-decoration:none;font-weight:600;transition:border-color .15s,background .15s}
-a:hover{border-color:#e77119;background:#fff8f2}a span{color:#e77119}
-</style></head><body><main>
-<h1>Bakkasoft homepage</h1><p>Five design options — desktop 1440, with motion, hover states and prototype links.</p>
-<a href="/option-1">Option 1<span>→</span></a>
-<a href="/option-2">Option 2<span>→</span></a>
-<a href="/option-3">Option 3<span>→</span></a>
-<a href="/option-4">Option 4<span>→</span></a>
-<a href="/option-5">Option 5<span>→</span></a>
-</main></body></html>
+html,body{margin:0;height:100%;background:#f7f6f3;overflow:hidden;font:14px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:1;transition:opacity .25s}
+iframe.loading{opacity:0}
+.sw{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(36,36,36,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.sw a{display:block;padding:10px 16px;border-radius:999px;color:#bdbdb8;text-decoration:none;font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}
+.sw a:hover{color:#fff}
+.sw a.on{background:#E77119;color:#fff}
+.sw .lbl{color:#8a8a86;padding:0 10px 0 12px;font-weight:600}
+@media (max-width:640px){.sw .lbl{display:none}.sw a{padding:10px 12px}}
+</style></head><body>
+<iframe id="v" title="Bakkasoft option preview"></iframe>
+<nav class="sw" aria-label="Choose option"><span class="lbl">Bakkasoft</span></nav>
+<script>
+const N=5,nav=document.querySelector('.sw'),v=document.getElementById('v');
+for(let i=1;i<=N;i++){const a=document.createElement('a');a.href='#option-'+i;a.textContent='Option '+i;nav.appendChild(a);}
+function cur(){const m=location.hash.match(/option-(\d)/);const k=m?+m[1]:1;return k>=1&&k<=N?k:1;}
+function show(){const k=cur();nav.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i+1===k));
+  const src='/option-'+k;if(v.getAttribute('src')!==src){v.classList.add('loading');v.setAttribute('src',src);}
+  document.title='Bakkasoft — Option '+k;}
+v.addEventListener('load',()=>v.classList.remove('loading'));
+addEventListener('hashchange',show);show();
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=cur()+(e.key==='ArrowRight'?1:-1);if(k>=1&&k<=N)location.hash='option-'+k;}});
+</script>
+</body></html>
